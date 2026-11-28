@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Six Sigma – Complete DMAIC Project: Order to Cash DSO Reduction</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --brand: #1d4ed8;
+    --brand-soft: #e8efff;
+    --accent: #f59e0b;
+    --accent-soft: #fff7e6;
+    --good: #059669;
+    --good-soft: #ecfdf5;
+    --line: #e5e7eb;
+    --radius: 14px;
+    --d: #1d4ed8;
+    --m: #0f766e;
+    --a: #6d28d9;
+    --i: #047857;
+    --c: #b45309;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #e8efff 0%, #f8fafc 340px, #f8fafc 100%);
+    line-height: 1.6;
+  }
+
+  header.hero {
+    background: radial-gradient(circle at 15% 20%, #1e3a8a 0%, var(--bg) 55%);
+    color: #e5edff;
+    padding: 46px 20px 40px;
+    text-align: center;
+  }
+
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+    letter-spacing: 0.5px;
+  }
+
+  header.hero p {
+    margin: 0 auto;
+    max-width: 800px;
+    color: #c7d5f5;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fcd34d;
+    font-size: 0.8rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 18px 70px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin: 18px 0;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .lead { font-size: 1.05rem; }
+
+  h2 { font-size: 1.35rem; margin: 0 0 6px; }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 18px 0 6px;
+    color: var(--brand);
+  }
+
+  .phase-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  .phase-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: #fff;
+  }
+
+  .phase-D { background: var(--d); }
+  .phase-M { background: var(--m); }
+  .phase-A { background: var(--a); }
+  .phase-I { background: var(--i); }
+  .phase-C { background: var(--c); }
+
+  .step-tag {
+    display: inline-block;
+    margin: 14px 0 4px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  p { margin: 8px 0; }
+
+  ul { margin: 8px 0 8px 20px; padding: 0; }
+  li { margin: 4px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--brand-soft);
+    color: #1e3a8a;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+  }
+
+  tbody tr:nth-child(even) { background: #fafbff; }
+
+  .remember, .trick, .story, .result {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+  }
+
+  .story {
+    border-left-color: var(--good);
+    background: var(--good-soft);
+  }
+
+  .result {
+    border-left-color: var(--brand);
+    background: var(--brand-soft);
+  }
+
+  .tag {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #b45309;
+    margin-bottom: 3px;
+  }
+
+  .story .tag { color: var(--good); }
+  .result .tag { color: var(--brand); }
+
+  details.expand {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  details.expand > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 13px 16px;
+    font-weight: 600;
+    background: #f3f6ff;
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    user-select: none;
+  }
+
+  details.expand > summary::-webkit-details-marker { display: none; }
+
+  details.expand > summary::after {
+    content: "＋";
+    font-size: 1.1rem;
+    color: var(--brand);
+    transition: transform 0.2s ease;
+  }
+
+  details.expand[open] > summary::after { content: "－"; }
+
+  details.expand > summary:hover { background: var(--brand-soft); }
+
+  .details-body {
+    padding: 4px 18px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0 4px;
+  }
+
+  button.btn, a.btn {
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  button.btn.ghost, a.btn.ghost {
+    background: #fff;
+    color: var(--brand);
+  }
+
+  button.btn:hover, a.btn:hover { filter: brightness(1.06); }
+
+  .mantra {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    background: var(--brand-soft);
+    border: 1px dashed #93b0f5;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .kpi {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    background: #fbfdff;
+  }
+
+  .kpi .num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--good);
+  }
+
+  .kpi .lbl {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .flow a {
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+  }
+
+  .flow a.d { background: var(--d); }
+  .flow a.m { background: var(--m); }
+  .flow a.a { background: var(--a); }
+  .flow a.i { background: var(--i); }
+  .flow a.c { background: var(--c); }
+  .flow a:hover { filter: brightness(1.1); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 0 20px 40px;
+  }
+
+  footer a { color: var(--brand); }
+
+  @media (max-width: 560px) {
+    .card { padding: 16px; }
+    th, td { font-size: 0.88rem; padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Complete DMAIC Case Study</div>
+  <h1>Order to Cash – DSO Reduction</h1>
+  <p>A full end-to-end Six Sigma Green Belt project, from Define to Control, using the Order-to-Cash (O2C) process to reduce Days Sales Outstanding (DSO).</p>
+  <div class="toolbar">
+    <button class="btn ghost" type="button" onclick="setAll(true)">Expand all</button>
+    <button class="btn ghost" type="button" onclick="setAll(false)">Collapse all</button>
+    <a class="btn ghost" href="define.html">↺ Restart</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>The business situation</h2>
+    <p class="lead"><b>Order to Cash (O2C)</b> is the whole journey from a customer placing an order to the company receiving the cash. <b>DSO (Days Sales Outstanding)</b> is the average number of days it takes to collect payment after a sale.</p>
+    <table>
+      <thead><tr><th>Metric</th><th>Before project</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>DSO</td><td>62 days</td><td>≤ 45 days</td></tr>
+        <tr><td>Invoice accuracy</td><td>82%</td><td>≥ 98%</td></tr>
+        <tr><td>Disputed invoices</td><td>18%</td><td>≤ 5%</td></tr>
+        <tr><td>Annual carrying cost of receivables</td><td>₹4.2 crore</td><td>Reduce by ₹1.5 crore</td></tr>
+      </tbody>
+    </table>
+    <div class="story">
+      <span class="tag">Story</span>
+      The CFO walks into your office: “Our cash is stuck in receivables for <b>62 days</b>. Customers are paying late, invoices are wrong, and we're borrowing to run payroll. Fix it.”
+    </div>
+    <div class="flow" aria-label="Jump to a phase">
+      <a class="d" href="#define">D – Define</a>
+      <a class="m" href="#measure">M – Measure</a>
+      <a class="a" href="#analyze">A – Analyze</a>
+      <a class="i" href="#improve">I – Improve</a>
+      <a class="c" href="#control">C – Control</a>
+    </div>
+  </section>
+
+  <section class="card" id="define">
+    <div class="phase-head">
+      <span class="phase-letter phase-D">D</span>
+      <h2 style="margin:0;">Define – What is the problem?</h2>
+    </div>
+    <p><b>Goal:</b> Frame the DSO problem, the customer, and the process before touching anything.</p>
+
+    <span class="step-tag">Step 1 · Customer &amp; requirements</span>
+    <details class="expand">
+      <summary>VOC → CTQ for O2C</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Customer says (VOC)</th><th>Measurable CTQ</th></tr></thead>
+          <tbody>
+            <tr><td>“Your invoices are always wrong”</td><td>Invoice accuracy ≥ 98%</td></tr>
+            <tr><td>“I get billed late”</td><td>Invoice issued within 1 day of delivery</td></tr>
+            <tr><td>“I never know what I owe”</td><td>Statement available on demand, 100% of accounts</td></tr>
+          </tbody>
+        </table>
+        <p><b>Kano:</b> Correct invoice = Basic · Faster invoicing = Performance · Self-service payment portal = Excitement.</p>
+      </div>
+    </details>
+
+    <span class="step-tag">Step 2 · Project charter</span>
+    <details class="expand">
+      <summary>Charter, ARMI and stakeholders</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Charter element</th><th>O2C DSO project</th></tr></thead>
+          <tbody>
+            <tr><td>Problem</td><td>DSO is 62 days; 18% of invoices disputed</td></tr>
+            <tr><td>Goal</td><td>Reduce DSO to ≤ 45 days in 4 months</td></tr>
+            <tr><td>Scope</td><td>Order-to-cash for the domestic B2B segment</td></tr>
+            <tr><td>Timeline</td><td>4 months</td></tr>
+            <tr><td>Benefit</td><td>Release ~₹1.5 crore of working capital</td></tr>
+          </tbody>
+        </table>
+        <p><b>ARMI:</b> Approver = CFO · Recommender = Green Belt · Member = AR Supervisor · Informed = Sales Head.</p>
+        <p><b>RACI (key activity “fix invoice accuracy”):</b> R = Billing Engineer · A = Project Manager · C = Quality Manager · I = Factory Head.</p>
+      </div>
+    </details>
+
+    <span class="step-tag">Step 3 · As-Is process map</span>
+    <details class="expand">
+      <summary>SIPOC of Order to Cash</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Letter</th><th>Meaning</th><th>O2C example</th></tr></thead>
+          <tbody>
+            <tr><td><b>S</b></td><td>Suppliers</td><td>Customers, logistics, banks</td></tr>
+            <tr><td><b>I</b></td><td>Inputs</td><td>Sales order, dispatch note, price master</td></tr>
+            <tr><td><b>P</b></td><td>Process</td><td>Order → Fulfil → Invoice → Collect → Reconcile</td></tr>
+            <tr><td><b>O</b></td><td>Outputs</td><td>Accurate invoice, cash receipt</td></tr>
+            <tr><td><b>C</b></td><td>Customers</td><td>Accounts Payable teams of clients</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <div class="result"><span class="tag">Define output</span>A signed charter, a SIPOC, and a measurable goal: <b>DSO 62 → 45 days</b>.</div>
+  </section>
+
+  <section class="card" id="measure">
+    <div class="phase-head">
+      <span class="phase-letter phase-M">M</span>
+      <h2 style="margin:0;">Measure – How bad is it, really?</h2>
+    </div>
+    <p><b>Goal:</b> Establish the baseline with trustworthy data.</p>
+
+    <span class="step-tag">Step 4 · What to measure</span>
+    <details class="expand">
+      <summary>Process map, COPQ and Takt</summary>
+      <div class="details-body">
+        <p><b>COPQ:</b> ₹4.2 crore/year locked in receivables + rework cost of disputed invoices.</p>
+        <p><b>8 Wastes (DOWNTIME) in O2C:</b> Waiting (approval delays), Defects (wrong invoices), Extra Processing (re-keying), Inventory (unbilled orders).</p>
+        <p><b>Takt time:</b> 1,000 invoices/month ÷ 20 working days = <b>50 invoices/day</b> must be processed to keep pace.</p>
+      </div>
+    </details>
+
+    <span class="step-tag">Step 5 · Plan and collect data</span>
+    <details class="expand">
+      <summary>Data collection plan and MSA</summary>
+      <div class="details-body">
+        <ul>
+          <li><b>Operational definition:</b> A “disputed invoice” = one with a customer query logged > 2 days after issue.</li>
+          <li><b>Sampling:</b> Audit 50 invoices per week across all segments.</li>
+          <li><b>MSA:</b> Two clerks independently check the same invoice — do they agree on “accurate”?</li>
+          <li><b>Data collection plan:</b> What (DSO, disputes), from where (ERP), who (AR analyst), when (weekly).</li>
+        </ul>
+      </div>
+    </details>
+
+    <span class="step-tag">Step 6 · Baseline performance</span>
+    <details class="expand">
+      <summary>Baseline metrics</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Metric</th><th>Baseline</th></tr></thead>
+          <tbody>
+            <tr><td>Mean DSO</td><td>62 days</td></tr>
+            <tr><td>Invoice accuracy</td><td>82%</td></tr>
+            <tr><td>Disputed invoices</td><td>18%</td></tr>
+            <tr><td>Run chart</td><td>Flat around 62 days for 6 months (stable but bad)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <div class="result"><span class="tag">Measure output</span>A validated baseline: <b>DSO = 62 days, accuracy = 82%</b>. Now improvement can be proven.</div>
+  </section>
+
+  <section class="card" id="analyze">
+    <div class="phase-head">
+      <span class="phase-letter phase-A">A</span>
+      <h2 style="margin:0;">Analyze – Why is cash stuck?</h2>
+    </div>
+    <p><b>Goal:</b> Find and <b>prove</b> the root causes of late payment.</p>
+
+    <span class="step-tag">Step 7 · Identify performance gaps</span>
+    <details class="expand">
+      <summary>Fishbone and 5 Why</summary>
+      <div class="details-body">
+        <p><b>Fishbone (6 Ms):</b> Man (untrained clerks), Machine (legacy ERP), Method (manual approvals), Material (incomplete order data), Measurement (no accuracy check), Mother Nature (month-end rush).</p>
+        <p><b>5 Why:</b> Why late payment? → Invoice disputed. Why? → Wrong amount. Why? → Order data incomplete. Why? → No validation at order entry. <b>Root cause: no order-entry validation.</b></p>
+      </div>
+    </details>
+
+    <span class="step-tag">Step 8 · Ascertain critical root causes</span>
+    <details class="expand">
+      <summary>Pareto and prioritisation</summary>
+      <div class="details-body">
+        <p><b>Pareto:</b> 80% of disputes come from 2 causes — <b>pricing mismatches</b> and <b>missing PO numbers</b>.</p>
+        <p><b>Box plot:</b> DSO spread is widest for the “manual approval” segment. <b>Scatter:</b> invoice errors vs DSO are strongly correlated.</p>
+      </div>
+    </details>
+
+    <span class="step-tag">Step 9 · Validate root causes</span>
+    <details class="expand">
+      <summary>Statistical proof</summary>
+      <div class="details-body">
+        <ul>
+          <li><b>2-Sample t:</b> DSO for invoices with PO number (48 days) vs without (71 days) — significantly different.</li>
+          <li><b>Chi-Square:</b> Dispute rate is associated with order channel (p &lt; 0.05).</li>
+          <li><b>Correlation:</b> Invoice error rate vs DSO, r = 0.78 — strong positive relationship.</li>
+        </ul>
+      </div>
+    </details>
+    <div class="result"><span class="tag">Analyze output</span>Proven vital few: <b>missing PO numbers</b> and <b>pricing mismatches</b> at order entry.</div>
+  </section>
+
+  <section class="card" id="improve">
+    <div class="phase-head">
+      <span class="phase-letter phase-I">I</span>
+      <h2 style="margin:0;">Improve – Fix it, then prove it</h2>
+    </div>
+    <p><b>Goal:</b> Generate, pilot and validate solutions that attack the root causes.</p>
+
+    <span class="step-tag">Step 10 · Generate &amp; select solutions</span>
+    <details class="expand">
+      <summary>Ideas and Lean tools</summary>
+      <div class="details-body">
+        <ul>
+          <li><b>Brainstorming / Benchmarking:</b> Adopt “PO mandatory at order entry” from a best-in-class peer.</li>
+          <li><b>Poka-Yoke:</b> ERP blocks order save without a PO number and a valid price.</li>
+          <li><b>5S:</b> Organise the billing workspace; <b>Jidoka:</b> auto-flag price mismatches.</li>
+        </ul>
+        <p><b>Selection criteria:</b> cost, impact, feasibility → mandatory PO + price validation wins.</p>
+      </div>
+    </details>
+
+    <span class="step-tag">Step 11 · Pilot solutions</span>
+    <details class="expand">
+      <summary>Pilot on one segment</summary>
+      <div class="details-body">
+        <ul>
+          <li><b>Pilot plan:</b> Roll out mandatory PO validation to one region for 4 weeks.</li>
+          <li><b>FMEA:</b> Risk = customers without POs get blocked → mitigation = temporary PO request workflow.</li>
+          <li><b>Implementation planning:</b> Training, timeline, responsibilities for full rollout.</li>
+        </ul>
+      </div>
+    </details>
+
+    <span class="step-tag">Step 12 · Validate impact</span>
+    <details class="expand">
+      <summary>Prove the pilot worked</summary>
+      <div class="details-body">
+        <ul>
+          <li><b>Cost-benefit:</b> Spend ₹8 lakh on ERP change, save ₹1.5 crore in carrying cost.</li>
+          <li><b>MSA re-analysis:</b> New accuracy check is reliable.</li>
+          <li><b>Process capability:</b> Pilot region DSO dropped 62 → 50 days; accuracy 82% → 95%.</li>
+        </ul>
+      </div>
+    </details>
+    <div class="result"><span class="tag">Improve output</span>A proven solution: <b>PO + price validation</b>, piloted successfully, ready to scale.</div>
+  </section>
+
+  <section class="card" id="control">
+    <div class="phase-head">
+      <span class="phase-letter phase-C">C</span>
+      <h2 style="margin:0;">Control – Make it permanent</h2>
+    </div>
+    <p><b>Goal:</b> Hold the gain, spread it, and celebrate.</p>
+
+    <span class="step-tag">Step 13 · Institutionalise</span>
+    <details class="expand">
+      <summary>Control plan and charts</summary>
+      <div class="details-body">
+        <ul>
+          <li><b>Control plan:</b> Daily check of invoice accuracy; weekly DSO review.</li>
+          <li><b>SOPs &amp; VMBs:</b> Billing SOP updated; visual board shows DSO and disputes.</li>
+          <li><b>Control charts:</b> <b>p-chart</b> for daily proportion of disputed invoices; <b>X-R chart</b> for weekly DSO.</li>
+        </ul>
+      </div>
+    </details>
+
+    <span class="step-tag">Step 14 · Replicate</span>
+    <details class="expand">
+      <summary>Spread the win</summary>
+      <div class="details-body">
+        <p>Roll the validated PO + price validation out to all regions and B2B segments. Share the playbook with other business units.</p>
+      </div>
+    </details>
+
+    <span class="step-tag">Step 15 · Celebrate</span>
+    <details class="expand">
+      <summary>Review and recognise</summary>
+      <div class="details-body">
+        <p>Post-implementation review: DSO reduced, working capital released, disputes down. Recognise the AR and IT teams.</p>
+      </div>
+    </details>
+    <div class="result"><span class="tag">Control output</span>Controls in place, gains sustained, success shared and celebrated.</div>
+  </section>
+
+  <section class="card">
+    <h2>The results – before vs after</h2>
+    <div class="kpi-row">
+      <div class="kpi"><div class="num">62 → 44</div><div class="lbl">DSO (days)</div></div>
+      <div class="kpi"><div class="num">82% → 98%</div><div class="lbl">Invoice accuracy</div></div>
+      <div class="kpi"><div class="num">18% → 4%</div><div class="lbl">Disputed invoices</div></div>
+      <div class="kpi"><div class="num">₹1.5 Cr</div><div class="lbl">Working capital freed</div></div>
+    </div>
+    <div class="story">
+      <span class="tag">The moral</span>
+      Six Sigma didn't “work harder” on collections — it <b>fixed the process</b> so invoices were right the first time, and cash arrived on time.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>The whole project in one line per phase</h2>
+    <table>
+      <thead><tr><th>Phase</th><th>One-line summary</th><th>Key tools</th></tr></thead>
+      <tbody>
+        <tr><td><b>Define</b></td><td>Frame the DSO problem and goal</td><td>VOC, CTQ, Charter, SIPOC</td></tr>
+        <tr><td><b>Measure</b></td><td>Baseline DSO = 62 days</td><td>COPQ, MSA, Run chart</td></tr>
+        <tr><td><b>Analyze</b></td><td>Prove PO &amp; price gaps cause delays</td><td>Fishbone, Pareto, t-test, Chi-Square</td></tr>
+        <tr><td><b>Improve</b></td><td>Pilot PO + price validation</td><td>Poka-Yoke, FMEA, Cost-benefit</td></tr>
+        <tr><td><b>Control</b></td><td>Lock in with control plan</td><td>Control plan, p-chart, SOP, replicate</td></tr>
+      </tbody>
+    </table>
+
+    <div class="mantra">Define → Measure → Analyze → Improve → Control</div>
+
+    <div class="trick">
+      <span class="tag">Memory trick</span>
+      <b>“D-M-A-I-C = 3-3-3-3-3”</b> — five phases, three steps each.<br />
+      Say it as: <i>“Don't Make Assumptions In Cool rooms.”</i>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Revisit any phase in detail</h2>
+    <div class="toolbar">
+      <a class="btn" href="define.html">Define</a>
+      <a class="btn" href="measure.html">Measure</a>
+      <a class="btn" href="analyze.html">Analyze</a>
+      <a class="btn" href="improve.html">Improve</a>
+      <a class="btn" href="control.html">Control</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>Complete DMAIC case study · Order to Cash DSO Reduction · <a href="define.html">Start at Define</a> · Tip: use “Expand all” to read the entire project in one go.</footer>
+
+<script>
+  function setAll(open) {
+    document.querySelectorAll('details.expand').forEach(function (d) {
+      d.open = open;
+    });
+  }
+</script>
+
+</body>
+</html>

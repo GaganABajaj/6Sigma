@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Six Sigma – DMAIC Improve Phase (Interactive Lesson)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --brand: #047857;
+    --brand-soft: #e7f7ef;
+    --accent: #f59e0b;
+    --accent-soft: #fff7e6;
+    --good: #059669;
+    --line: #e5e7eb;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #e7f7ef 0%, #f8fafc 320px, #f8fafc 100%);
+    line-height: 1.6;
+  }
+
+  header.hero {
+    background: radial-gradient(circle at 15% 20%, #065f46 0%, var(--bg) 55%);
+    color: #e6fff4;
+    padding: 44px 20px 38px;
+    text-align: center;
+  }
+
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+    letter-spacing: 0.5px;
+  }
+
+  header.hero p {
+    margin: 0 auto;
+    max-width: 760px;
+    color: #b4e6d2;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fcd34d;
+    font-size: 0.8rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  main {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 28px 18px 70px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin: 18px 0;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .lead { font-size: 1.05rem; }
+
+  h2 { font-size: 1.35rem; margin: 0 0 6px; }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 18px 0 6px;
+    color: var(--brand);
+  }
+
+  .step-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    border-radius: 10px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 0.95rem;
+    vertical-align: middle;
+  }
+
+  p { margin: 8px 0; }
+
+  ul { margin: 8px 0 8px 20px; padding: 0; }
+  li { margin: 4px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--brand-soft);
+    color: #065f46;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+  }
+
+  tbody tr:nth-child(even) { background: #f9fefb; }
+
+  .remember, .trick, .story {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+  }
+
+  .story {
+    border-left-color: var(--good);
+    background: #ecfdf5;
+  }
+
+  .tag {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #b45309;
+    margin-bottom: 3px;
+  }
+
+  .story .tag { color: var(--good); }
+
+  details.expand {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  details.expand > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 13px 16px;
+    font-weight: 600;
+    background: #f1fbf6;
+    color: #065f46;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    user-select: none;
+  }
+
+  details.expand > summary::-webkit-details-marker { display: none; }
+
+  details.expand > summary::after {
+    content: "＋";
+    font-size: 1.1rem;
+    color: var(--brand);
+    transition: transform 0.2s ease;
+  }
+
+  details.expand[open] > summary::after { content: "－"; }
+
+  details.expand > summary:hover { background: var(--brand-soft); }
+
+  .details-body {
+    padding: 4px 18px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0 4px;
+  }
+
+  button.btn, a.btn {
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  button.btn.ghost, a.btn.ghost {
+    background: #fff;
+    color: var(--brand);
+  }
+
+  button.btn:hover, a.btn:hover { filter: brightness(1.06); }
+
+  .cheat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .cheat div {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #fbfefc;
+    font-size: 0.93rem;
+  }
+
+  .cheat b { color: var(--brand); }
+
+  .mantra {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #065f46;
+    background: var(--brand-soft);
+    border: 1px dashed #7fcdb0;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .flow span {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .flow span.on {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+    a.pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #b45309;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    a.pill:hover {
+      background: #ffedd5;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    a.pill:focus-visible {
+      outline: 3px solid rgba(4, 120, 87, 0.45);
+      outline-offset: 2px;
+    }
+
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .qgrid div {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brand);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fbfefc;
+    font-size: 0.93rem;
+  }
+
+  .qgrid b { display: block; color: var(--brand); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 0 20px 40px;
+  }
+
+  footer a { color: var(--brand); }
+
+  @media (max-width: 560px) {
+    .card { padding: 16px; }
+    th, td { font-size: 0.88rem; padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">DMAIC · Phase 4 of 5</div>
+  <h1>IMPROVE Phase – Made Simple</h1>
+  <p>Learn Six Sigma Improve step by step. Start with the basics, then click any section to expand the details, examples and memory tricks.</p>
+  <div class="toolbar">
+    <button class="btn ghost" type="button" onclick="setAll(true)">Expand all</button>
+    <button class="btn ghost" type="button" onclick="setAll(false)">Collapse all</button>
+    <a class="btn ghost" href="summary.html">📋 Summary</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>What is the Improve phase?</h2>
+    <p class="lead">Improve is where you take the proven root cause and actually fix it. You answer:</p>
+    <ul>
+      <li><b>WHAT</b> are the possible solutions?</li>
+      <li><b>WHICH</b> solution is best, and does it work on a small scale?</li>
+      <li><b>PROVE</b> the improvement with data — not just a good pilot.</li>
+    </ul>
+    <div class="flow" aria-label="DMAIC phases">
+      <a class="pill" href="define.html" title="Go to the Define phase lesson">D – Define</a>
+      <a class="pill" href="measure.html" title="Go to the Measure phase lesson">M – Measure</a>
+      <a class="pill" href="analyze.html" title="Go to the Analyze phase lesson">A – Analyze</a>
+      <span class="on">I – Improve</span>
+      <a class="pill" href="control.html" title="Go to the Control phase lesson">C – Control</a>
+    </div>
+    <div class="story">
+      <span class="tag">Story</span>
+      You've proved the <b>faulty temperature sensor</b> is the root cause. Now you need to fix it.
+    </div>
+    <div class="remember">
+      <span class="tag">Remember</span>
+      Define the problem → Measure the pain → Analyze the culprit → Improve the situation → Control the comeback.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">10</span>Generate, prioritise and select solutions</h2>
+    <p><b>Objective:</b> Create many ideas, then pick the best one on cost, impact and feasibility.</p>
+
+    <details class="expand">
+      <summary>A. Solution generation techniques</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Technique</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>Brainstorming</b></td><td>Generate ideas freely</td><td>Ask everyone for solutions</td></tr>
+            <tr><td><b>Benchmarking</b></td><td>Learn from the best</td><td>Copy a competitor's proven practice</td></tr>
+            <tr><td><b>Brainwriting</b></td><td>Write ideas individually</td><td>Everyone writes 3 solutions</td></tr>
+            <tr><td><b>Assumption Busting</b></td><td>Challenge existing beliefs</td><td>Why do we need manual inspection?</td></tr>
+            <tr><td><b>Analogy Technique</b></td><td>Learn from another industry</td><td>Use airline checklists in manufacturing</td></tr>
+            <tr><td><b>Channeling Technique</b></td><td>Direct ideas towards a defined problem</td><td>Focus creativity on reducing setup time</td></tr>
+            <tr><td><b>Anti-Solution Technique</b></td><td>Think how to make it worse, then reverse</td><td>How can we increase defects? Reverse the answers</td></tr>
+            <tr><td><b>Solution Selection</b></td><td>Choose the best solution</td><td>Select based on cost, impact and feasibility</td></tr>
+          </tbody>
+        </table>
+        <div class="trick">
+          <span class="tag">Memory trick</span>
+          <b>Anti-Solution</b> = “think backwards.” Make the problem worse on purpose, then flip every idea to fix it.
+        </div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>B. Lean improvement tools</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Tool</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>5S</b></td><td>Workplace organisation</td><td>Sort, Set, Shine, Standardize, Sustain</td></tr>
+            <tr><td><b>Heijunka</b></td><td>Production levelling</td><td>Produce a balanced mix instead of huge batches</td></tr>
+            <tr><td><b>Generic Pull</b></td><td>Produce based on downstream demand</td><td>Refill stock only when consumed</td></tr>
+            <tr><td><b>Jidoka</b></td><td>Automation with human intelligence; stop on abnormality</td><td>Machine stops automatically when a defect is detected</td></tr>
+            <tr><td><b>JIT</b></td><td>Just-in-Time</td><td>Receive materials when needed, not months early</td></tr>
+          </tbody>
+        </table>
+        <div class="trick">
+          <span class="tag">5S memory</span>
+          <b>Sort → Set in order → Shine → Standardize → Sustain.</b><br />
+          Say it as: <i>“So Six Sigma Students Succeed.”</i>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">11</span>Pilot solutions</h2>
+    <p><b>Objective:</b> Test the solution small before going big — and mistake-proof it.</p>
+
+    <details class="expand">
+      <summary>11.1 The four pilot concepts</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Concept</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>Pilot Plan</b></td><td>Test solution on a small scale</td><td>Try new sensor on one machine</td></tr>
+            <tr><td><b>Poka-Yoke</b></td><td>Mistake-proofing</td><td>Connector that fits only in the correct direction</td></tr>
+            <tr><td><b>FMEA</b></td><td>Failure Mode and Effects Analysis</td><td>Identify what can go wrong before implementation</td></tr>
+            <tr><td><b>Implementation Planning</b></td><td>Plan full rollout</td><td>People, timeline, resources and responsibilities</td></tr>
+          </tbody>
+        </table>
+        <div class="trick">
+          <span class="tag">FMEA memory</span>
+          <b>Find what can fail before it fails.</b>
+        </div>
+        <div class="remember"><span class="tag">Remember</span>Poka-Yoke = “fail-safe.” It makes the mistake impossible, not just unlikely.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">12</span>Validate impact</h2>
+    <p><b>Objective:</b> Prove the improvement is real, worth the money, and measurable.</p>
+
+    <details class="expand">
+      <summary>12.1 The three validation tools</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Concept</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>Cost-Benefit Analysis</b></td><td>Compare investment with benefits</td><td>Spend ₹1 lakh, save ₹5 lakh</td></tr>
+            <tr><td><b>MSA Re-analysis</b></td><td>Check measurement reliability again</td><td>Verify the new measuring instrument</td></tr>
+            <tr><td><b>Process Capability</b></td><td>Check whether the improved process meets specifications</td><td>Defects reduced and capability improved</td></tr>
+          </tbody>
+        </table>
+        <div class="remember">
+          <span class="tag">Important</span>
+          Don't declare victory just because the pilot worked. <b>Prove the improvement using data.</b>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Improve phase – revision cheat sheet</h2>
+    <div class="cheat">
+      <div><b>10A</b> – 8 idea-generation techniques</div>
+      <div><b>10A</b> – Anti-Solution = think backwards</div>
+      <div><b>10B</b> – 5S, Heijunka, Pull, Jidoka, JIT</div>
+      <div><b>10B</b> – 5S: Sort, Set, Shine, Standardize, Sustain</div>
+      <div><b>11</b> – Pilot Plan, Poka-Yoke, FMEA</div>
+      <div><b>11</b> – Implementation Planning</div>
+      <div><b>12</b> – Cost-Benefit, MSA Re-analysis</div>
+      <div><b>12</b> – Process Capability</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>The story: fixing the faulty sensor</h2>
+    <p>The root cause is proven: an uncalibrated temperature sensor. Now you must fix it — properly.</p>
+    <div class="story">
+      <span class="tag">Story</span>
+      <ul>
+        <li><b>Step 10:</b> You brainstorm, benchmark a competitor, and use assumption busting (“why do we inspect manually?”). You pick a new auto-calibrating sensor on cost, impact and feasibility.</li>
+        <li><b>Lean tools:</b> You also apply 5S to the line and add Jidoka so the machine stops itself on a defect.</li>
+        <li><b>Step 11:</b> You pilot the sensor on <b>one machine</b>, add a Poka-Yoke connector, and run FMEA to catch failures early.</li>
+        <li><b>Step 12:</b> Cost-benefit shows ₹1 lakh spent, ₹5 lakh saved. Re-run MSA on the new gauge, and process capability improves.</li>
+        <li>Only now — with data — do you say “it worked.”</li>
+      </ul>
+    </div>
+
+    <div class="mantra">Generate ideas → Pick the best → Pilot it → Prove the impact</div>
+
+    <div class="trick">
+      <span class="tag">Memory trick</span>
+      <b>“GPVP”</b> — <b>G</b>enerate, <b>P</b>ick, <b>V</b>alidate, <b>P</b>rove.<br />
+      Say it as: <i>“Great Pilots Verify Performance.”</i>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Quick reference: technique → one-line meaning</h2>
+    <table>
+      <thead><tr><th>Technique / Tool</th><th>One-line meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Brainstorming</td><td>Generate ideas freely</td></tr>
+        <tr><td>Benchmarking</td><td>Learn from the best</td></tr>
+        <tr><td>Brainwriting</td><td>Write ideas individually</td></tr>
+        <tr><td>Assumption Busting</td><td>Challenge existing beliefs</td></tr>
+        <tr><td>Analogy</td><td>Borrow from another industry</td></tr>
+        <tr><td>Channeling</td><td>Focus ideas on one problem</td></tr>
+        <tr><td>Anti-Solution</td><td>Make it worse, then reverse</td></tr>
+        <tr><td>5S</td><td>Workplace organisation</td></tr>
+        <tr><td>Heijunka</td><td>Level the production mix</td></tr>
+        <tr><td>Generic Pull</td><td>Produce to downstream demand</td></tr>
+        <tr><td>Jidoka</td><td>Stop on abnormality</td></tr>
+        <tr><td>JIT</td><td>Materials arrive just in time</td></tr>
+        <tr><td>Poka-Yoke</td><td>Mistake-proofing</td></tr>
+        <tr><td>FMEA</td><td>Find failures before they happen</td></tr>
+        <tr><td>Cost-Benefit</td><td>Investment vs savings</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Continue the journey</h2>
+    <div class="toolbar">
+      <a class="btn" href="analyze.html">← Back to Analyze phase</a>
+    </div>
+    <p style="text-align:center; color:var(--muted); margin-bottom:0;">Next up: <b>Control</b> (Steps 13–15) — hold the gain and make it stick.</p>
+  </section>
+
+</main>
+
+<footer>Based on your Six Sigma Green Belt revision guide · <a href="analyze.html">Analyze phase</a> · Next: <a href="control.html">Control phase →</a> · Tip: use “Expand all” to read the whole Improve phase in one go.</footer>
+
+<script>
+  function setAll(open) {
+    document.querySelectorAll('details.expand').forEach(function (d) {
+      d.open = open;
+    });
+  }
+</script>
+
+</body>
+</html>

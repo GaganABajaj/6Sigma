@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Six Sigma – DMAIC Analyze Phase (Interactive Lesson)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --brand: #6d28d9;
+    --brand-soft: #f1eafe;
+    --accent: #f59e0b;
+    --accent-soft: #fff7e6;
+    --good: #059669;
+    --line: #e5e7eb;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #f1eafe 0%, #f8fafc 320px, #f8fafc 100%);
+    line-height: 1.6;
+  }
+
+  header.hero {
+    background: radial-gradient(circle at 15% 20%, #4c1d95 0%, var(--bg) 55%);
+    color: #f0e9ff;
+    padding: 44px 20px 38px;
+    text-align: center;
+  }
+
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+    letter-spacing: 0.5px;
+  }
+
+  header.hero p {
+    margin: 0 auto;
+    max-width: 760px;
+    color: #d3c4f5;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fcd34d;
+    font-size: 0.8rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  main {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 28px 18px 70px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin: 18px 0;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .lead { font-size: 1.05rem; }
+
+  h2 { font-size: 1.35rem; margin: 0 0 6px; }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 18px 0 6px;
+    color: var(--brand);
+  }
+
+  .step-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    border-radius: 10px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 0.95rem;
+    vertical-align: middle;
+  }
+
+  p { margin: 8px 0; }
+
+  ul { margin: 8px 0 8px 20px; padding: 0; }
+  li { margin: 4px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--brand-soft);
+    color: #4c1d95;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+  }
+
+  tbody tr:nth-child(even) { background: #fcfaff; }
+
+  .remember, .trick, .story {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+  }
+
+  .story {
+    border-left-color: var(--good);
+    background: #ecfdf5;
+  }
+
+  .tag {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #b45309;
+    margin-bottom: 3px;
+  }
+
+  .story .tag { color: var(--good); }
+
+  details.expand {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  details.expand > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 13px 16px;
+    font-weight: 600;
+    background: #f8f4ff;
+    color: #4c1d95;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    user-select: none;
+  }
+
+  details.expand > summary::-webkit-details-marker { display: none; }
+
+  details.expand > summary::after {
+    content: "＋";
+    font-size: 1.1rem;
+    color: var(--brand);
+    transition: transform 0.2s ease;
+  }
+
+  details.expand[open] > summary::after { content: "－"; }
+
+  details.expand > summary:hover { background: var(--brand-soft); }
+
+  .details-body {
+    padding: 4px 18px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0 4px;
+  }
+
+  button.btn, a.btn {
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  button.btn.ghost, a.btn.ghost {
+    background: #fff;
+    color: var(--brand);
+  }
+
+  button.btn:hover, a.btn:hover { filter: brightness(1.06); }
+
+  .cheat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .cheat div {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #fdfbff;
+    font-size: 0.93rem;
+  }
+
+  .cheat b { color: var(--brand); }
+
+  .mantra {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #4c1d95;
+    background: var(--brand-soft);
+    border: 1px dashed #b79ce8;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .flow span {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .flow span.on {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+    a.pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #b45309;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    a.pill:hover {
+      background: #ffedd5;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    a.pill:focus-visible {
+      outline: 3px solid rgba(109, 40, 217, 0.45);
+      outline-offset: 2px;
+    }
+
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .qgrid div {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brand);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fdfbff;
+    font-size: 0.93rem;
+  }
+
+  .qgrid b { display: block; color: var(--brand); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 0 20px 40px;
+  }
+
+  footer a { color: var(--brand); }
+
+  @media (max-width: 560px) {
+    .card { padding: 16px; }
+    th, td { font-size: 0.88rem; padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">DMAIC · Phase 3 of 5</div>
+  <h1>ANALYZE Phase – Made Simple</h1>
+  <p>Learn Six Sigma Analyze step by step. Start with the basics, then click any section to expand the details, examples and memory tricks.</p>
+  <div class="toolbar">
+    <button class="btn ghost" type="button" onclick="setAll(true)">Expand all</button>
+    <button class="btn ghost" type="button" onclick="setAll(false)">Collapse all</button>
+    <a class="btn ghost" href="summary.html">📋 Summary</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>What is the Analyze phase?</h2>
+    <p class="lead">Analyze is where you stop guessing <b>who</b> is guilty and start proving <b>why</b>. You answer:</p>
+    <ul>
+      <li><b>WHAT</b> are all the possible causes?</li>
+      <li><b>WHICH</b> few causes matter most?</li>
+      <li><b>PROVE IT</b> — is the cause real, or just a hunch?</li>
+    </ul>
+    <div class="flow" aria-label="DMAIC phases">
+      <a class="pill" href="define.html" title="Go to the Define phase lesson">D – Define</a>
+      <a class="pill" href="measure.html" title="Go to the Measure phase lesson">M – Measure</a>
+      <span class="on">A – Analyze</span>
+      <a class="pill" href="improve.html" title="Go to the Improve phase lesson">I – Improve</a>
+      <a class="pill" href="control.html" title="Go to the Control phase lesson">C – Control</a>
+    </div>
+    <div class="story">
+      <span class="tag">Story</span>
+      You discover that <b>70% of defects come from one production machine</b>. Now you need to prove <i>why</i>.
+    </div>
+    <div class="remember">
+      <span class="tag">Remember</span>
+      Define the problem → Measure the pain → Analyze the culprit → Improve the situation → Control the comeback.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">7</span>Identify performance gaps</h2>
+    <p><b>Objective:</b> List every possible cause before you judge any of them.</p>
+
+    <details class="expand">
+      <summary>7.1 The three cause-finding tools</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Concept</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>Brainstorming</b></td><td>Generate possible causes</td><td>Ask operators why defects occur</td></tr>
+            <tr><td><b>Fishbone Analysis</b></td><td>Organise possible causes into categories</td><td>Man, Machine, Method, Material, Measurement, Mother Nature</td></tr>
+            <tr><td><b>5 Why Analysis</b></td><td>Repeatedly ask WHY to find the root cause</td><td>Why defective? Wrong temperature. Why? Faulty sensor.</td></tr>
+          </tbody>
+        </table>
+        <div class="remember"><span class="tag">Remember</span>Fishbone is also called the <b>Ishikawa</b> or <b>Cause-and-Effect</b> diagram.</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>7.2 The 6 Ms of the fishbone</summary>
+      <div class="details-body">
+        <p>The fishbone's categories are the <b>6 Ms</b> (with Mother Nature as the sixth):</p>
+        <div class="qgrid">
+          <div><b>Man</b>People, skills, training</div>
+          <div><b>Machine</b>Equipment, sensors, maintenance</div>
+          <div><b>Method</b>Procedure, work instructions</div>
+          <div><b>Material</b>Raw material quality</div>
+          <div><b>Measurement</b>Gauges, inspection method</div>
+          <div><b>Mother Nature</b>Environment, temperature, humidity</div>
+        </div>
+        <div class="trick">
+          <span class="tag">Memory trick</span>
+          <b>5 Ms + 1 Nature</b> — “Every Machine Might Make Material Measured badly in Mother Nature.”
+        </div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>7.3 The 5 Why drilldown</summary>
+      <div class="details-body">
+        <p>Keep asking “why?” until you hit something you can actually fix.</p>
+        <table>
+          <thead><tr><th>Round</th><th>Question</th><th>Answer</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Why are pizzas defective?</td><td>Oven temperature is wrong</td></tr>
+            <tr><td>2</td><td>Why is the temperature wrong?</td><td>The sensor is faulty</td></tr>
+            <tr><td>3</td><td>Why is the sensor faulty?</td><td>It was never calibrated</td></tr>
+            <tr><td>4</td><td>Why was it never calibrated?</td><td>No calibration schedule exists</td></tr>
+            <tr><td>5</td><td>Why is there no schedule?</td><td>Root cause: maintenance process gap</td></tr>
+          </tbody>
+        </table>
+        <div class="remember"><span class="tag">Remember</span>Stop asking “why” when the answer is something you can fix — that's the root cause.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">8</span>Ascertain critical root causes</h2>
+    <p><b>Objective:</b> Shortlist the vital few causes from the many you listed.</p>
+
+    <details class="expand">
+      <summary>8.1 The five prioritisation tools</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Concept</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>Pareto Chart</b></td><td>Identifies the biggest contributors</td><td>80% of defects from 20% of causes</td></tr>
+            <tr><td><b>Box Plot</b></td><td>Shows median, spread and outliers</td><td>Compare machine A vs B</td></tr>
+            <tr><td><b>Scatter Plot</b></td><td>Shows relationship between two variables</td><td>Temperature vs defects</td></tr>
+            <tr><td><b>Multi-voting</b></td><td>Group votes to shortlist causes</td><td>10 people vote for top 3 causes</td></tr>
+            <tr><td><b>Control Impact Matrix</b></td><td>Prioritises causes by control and impact</td><td>High-impact, controllable cause gets priority</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>8.2 What each tool is really asking</summary>
+      <div class="details-body">
+        <ul>
+          <li><b>Fishbone</b> = list possible causes.</li>
+          <li><b>Pareto</b> = find the biggest contributors.</li>
+          <li><b>Box Plot</b> = compare distributions.</li>
+          <li><b>Scatter</b> = check relationships.</li>
+          <li><b>Multi-voting</b> = ask the team.</li>
+          <li><b>Control Impact</b> = decide what is worth tackling.</li>
+        </ul>
+        <div class="trick">
+          <span class="tag">Memory trick</span>
+          <b>Pareto = the 80/20 rule.</b> Name the chart after its purpose: <i>Pareto finds the vital few.</i>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">9</span>Validate root causes – statistical tests</h2>
+    <p>This looks intimidating, but every test is just asking one simple question:</p>
+    <div class="qgrid">
+      <div><b>Average?</b>Is the average different?</div>
+      <div><b>Variation?</b>Is the spread different?</div>
+      <div><b>Proportions?</b>Are percentages different?</div>
+      <div><b>Relationship?</b>Are two variables related?</div>
+    </div>
+
+    <details class="expand">
+      <summary>A. Tests comparing averages</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Test</th><th>When to use</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>1-Sample t</b></td><td>Compare one sample mean against a target</td><td>Is average weight different from 500 g?</td></tr>
+            <tr><td><b>2-Sample t</b></td><td>Compare means of two independent groups</td><td>Is machine A faster than B?</td></tr>
+            <tr><td><b>Paired t</b></td><td>Compare the same subjects before and after</td><td>Productivity before vs after training</td></tr>
+            <tr><td><b>One-Way ANOVA</b></td><td>Compare means of 3 or more groups</td><td>Compare output of machines A, B and C</td></tr>
+          </tbody>
+        </table>
+        <div class="trick">
+          <span class="tag">Memory trick</span>
+          <b>1</b> = one group vs target · <b>2</b> = two independent groups · <b>Paired</b> = same group twice · <b>ANOVA</b> = three or more means.
+        </div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>B. Tests comparing variation (variance)</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Test</th><th>When to use</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>1-Variance</b></td><td>Check one population's variance against a target</td><td>Is weight variation within limits?</td></tr>
+            <tr><td><b>2-Variance</b></td><td>Compare variance of two populations</td><td>Does machine A vary more than B?</td></tr>
+            <tr><td><b>Test of Equal Variances</b></td><td>Check whether multiple groups have equal variance</td><td>Are three machines equally consistent?</td></tr>
+          </tbody>
+        </table>
+        <div class="remember"><span class="tag">Remember</span>Variance means <b>spread</b> or <b>inconsistency</b>.</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>C. Non-parametric tests</summary>
+      <div class="details-body">
+        <p>Used when the assumptions of traditional parametric tests — particularly <b>normality</b> — aren't suitable.</p>
+        <table>
+          <thead><tr><th>Test</th><th>When to use</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>1-Sample Sign</b></td><td>Compare a population median against a target</td><td>Is the median delivery time different from 3 days?</td></tr>
+            <tr><td><b>Mann-Whitney</b></td><td>Compare two independent groups</td><td>Satisfaction scores from two branches</td></tr>
+            <tr><td><b>Mood's Median</b></td><td>Compare medians of two or more groups</td><td>Median waiting times across branches</td></tr>
+          </tbody>
+        </table>
+        <div class="trick">
+          <span class="tag">Memory trick</span>
+          Non-parametric tests work with the <b>median</b> — think “non-parametric = no normal needed.”
+        </div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>D. Relationship tests</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Test</th><th>When to use</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>Correlation</b></td><td>Measures strength and direction of a relationship</td><td>Does temperature increase with pressure?</td></tr>
+            <tr><td><b>Regression</b></td><td>Predicts an outcome using input variables</td><td>Predict defects based on temperature</td></tr>
+          </tbody>
+        </table>
+        <p><b>Difference:</b> Correlation tells you whether two things move together. Regression helps you <b>predict</b> one using the other.</p>
+        <div class="remember"><span class="tag">Remember</span>Correlation does <b>not</b> automatically mean causation.</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>E. Tests for categorical data and proportions</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Test</th><th>When to use</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>Chi-Square</b></td><td>Tests association between categorical variables</td><td>Is defect type related to machine type?</td></tr>
+            <tr><td><b>1-Proportion</b></td><td>Compare one proportion against a target</td><td>Is the defect rate different from 5%?</td></tr>
+            <tr><td><b>2-Proportion</b></td><td>Compare two proportions</td><td>Is machine A's defect rate different from B's?</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>The ultimate statistical test memory trick</summary>
+      <div class="details-body">
+        <p>Always think of the <b>question first</b>, then pick the test:</p>
+        <div class="qgrid">
+          <div><b>Average?</b>t-tests / ANOVA</div>
+          <div><b>Variation?</b>Variance tests</div>
+          <div><b>Median / non-normal?</b>Sign / Mann-Whitney / Mood's</div>
+          <div><b>Relationship?</b>Correlation / Regression</div>
+          <div><b>Categories?</b>Chi-Square</div>
+          <div><b>Percentage?</b>Proportion tests</div>
+        </div>
+        <div class="remember">
+          <span class="tag">Exam point</span>
+          A test's exact selection also depends on sample independence, distribution, data type and assumptions. Don't select a test based only on the number of groups.
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Analyze phase – revision cheat sheet</h2>
+    <div class="cheat">
+      <div><b>7</b> – Identify performance gaps</div>
+      <div><b>7</b> – Brainstorm, Fishbone, 5 Why</div>
+      <div><b>7</b> – Fishbone = Ishikawa</div>
+      <div><b>8</b> – Ascertain critical root causes</div>
+      <div><b>8</b> – Pareto, Box Plot, Scatter</div>
+      <div><b>8</b> – Multi-voting, Control Impact</div>
+      <div><b>9</b> – Validate with statistics</div>
+      <div><b>9A</b> – Averages: t / ANOVA</div>
+      <div><b>9B</b> – Variation: variance tests</div>
+      <div><b>9C</b> – Non-parametric: Sign / Mann-Whitney</div>
+      <div><b>9D</b> – Relationship: Correlation / Regression</div>
+      <div><b>9E</b> – Categories: Chi-Square / Proportions</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>The story: the one guilty machine</h2>
+    <p>Seventy percent of defects come from Machine 3. Your job is to prove why — with evidence, not blame.</p>
+    <div class="story">
+      <span class="tag">Story</span>
+      <ul>
+        <li><b>Step 7:</b> You brainstorm with operators, then draw a fishbone with 6 Ms. The team keeps asking “why?” five times and lands on an uncalibrated sensor.</li>
+        <li><b>Step 8:</b> A Pareto chart shows Machine 3 causes 80% of defects. A box plot shows its spread is wild. A scatter plot links oven temperature to defects.</li>
+        <li><b>Step 9:</b> A 2-sample t-test proves Machine 3's average differs from Machine 1. A 2-variance test proves it varies more. Correlation confirms temperature and defects move together.</li>
+        <li>Now nobody can argue — the culprit is <b>proven</b>, not guessed.</li>
+      </ul>
+    </div>
+
+    <div class="mantra">List the causes → Find the vital few → Prove it with data</div>
+
+    <div class="trick">
+      <span class="tag">Memory trick</span>
+      <b>“LVP”</b> — <b>L</b>ist, <b>V</b>ital few, <b>P</b>rove.<br />
+      Say it as: <i>“Let's Verify the Problem.”</i>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Which test? A quick decision table</h2>
+    <table>
+      <thead><tr><th>You want to know…</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>Is one average different from a target?</td><td>1-Sample t</td></tr>
+        <tr><td>Are two averages different?</td><td>2-Sample t</td></tr>
+        <tr><td>Before vs after on the same subjects?</td><td>Paired t</td></tr>
+        <tr><td>Are three or more averages different?</td><td>One-Way ANOVA</td></tr>
+        <tr><td>Is the spread different?</td><td>1-Variance / 2-Variance / Equal Variances</td></tr>
+        <tr><td>Data isn't normal?</td><td>Sign / Mann-Whitney / Mood's Median</td></tr>
+        <tr><td>Do two variables move together?</td><td>Correlation</td></tr>
+        <tr><td>Can I predict Y from X?</td><td>Regression</td></tr>
+        <tr><td>Are two categories associated?</td><td>Chi-Square</td></tr>
+        <tr><td>Is a percentage different?</td><td>1-Proportion / 2-Proportion</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Continue the journey</h2>
+    <div class="toolbar">
+      <a class="btn" href="measure.html">← Back to Measure phase</a>
+    </div>
+    <p style="text-align:center; color:var(--muted); margin-bottom:0;">Next up: <b>Improve</b> (Steps 10–12) — generate, pilot and validate solutions.</p>
+  </section>
+
+</main>
+
+<footer>Based on your Six Sigma Green Belt revision guide · <a href="measure.html">Measure phase</a> · Next: <a href="improve.html">Improve phase →</a> · Tip: use “Expand all” to read the whole Analyze phase in one go.</footer>
+
+<script>
+  function setAll(open) {
+    document.querySelectorAll('details.expand').forEach(function (d) {
+      d.open = open;
+    });
+  }
+</script>
+
+</body>
+</html>

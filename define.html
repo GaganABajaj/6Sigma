@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Six Sigma – DMAIC Define Phase (Interactive Lesson)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --brand: #1d4ed8;
+    --brand-soft: #e8efff;
+    --accent: #f59e0b;
+    --accent-soft: #fff7e6;
+    --good: #059669;
+    --line: #e5e7eb;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 320px, #f8fafc 100%);
+    line-height: 1.6;
+  }
+
+  header.hero {
+    background: radial-gradient(circle at 15% 20%, #1e3a8a 0%, var(--bg) 55%);
+    color: #e5edff;
+    padding: 44px 20px 38px;
+    text-align: center;
+  }
+
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+    letter-spacing: 0.5px;
+  }
+
+  header.hero p {
+    margin: 0 auto;
+    max-width: 760px;
+    color: #c7d5f5;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fcd34d;
+    font-size: 0.8rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  main {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 28px 18px 70px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin: 18px 0;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .lead {
+    font-size: 1.05rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    margin: 0 0 6px;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 18px 0 6px;
+    color: var(--brand);
+  }
+
+  .step-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    border-radius: 10px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 0.95rem;
+    vertical-align: middle;
+  }
+
+  .sub-no {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: #b45309;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  p { margin: 8px 0; }
+
+  ul { margin: 8px 0 8px 20px; padding: 0; }
+  li { margin: 4px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--brand-soft);
+    color: #1e3a8a;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+  }
+
+  tbody tr:nth-child(even) { background: #fafbff; }
+
+  .remember, .trick, .story {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+  }
+
+  .story {
+    border-left-color: var(--good);
+    background: #ecfdf5;
+  }
+
+  .tag {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #b45309;
+    margin-bottom: 3px;
+  }
+
+  .story .tag { color: var(--good); }
+
+  details.expand {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  details.expand > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 13px 16px;
+    font-weight: 600;
+    background: #f3f6ff;
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    user-select: none;
+  }
+
+  details.expand > summary::-webkit-details-marker { display: none; }
+
+  details.expand > summary::after {
+    content: "＋";
+    font-size: 1.1rem;
+    color: var(--brand);
+    transition: transform 0.2s ease;
+  }
+
+  details.expand[open] > summary::after { content: "－"; }
+
+  details.expand > summary:hover { background: #e8efff; }
+
+  .details-body {
+    padding: 4px 18px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0 4px;
+  }
+
+  button.btn {
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button.btn.ghost {
+    background: #fff;
+    color: var(--brand);
+  }
+
+  button.btn:hover { filter: brightness(1.06); }
+
+  .cheat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .cheat div {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #fbfdff;
+    font-size: 0.93rem;
+  }
+
+  .cheat b { color: var(--brand); }
+
+  .mantra {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    background: var(--brand-soft);
+    border: 1px dashed #93b0f5;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .flow span {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .flow span.on {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+    a.pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #b45309;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    a.pill:hover {
+      background: #ffedd5;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    a.pill:focus-visible {
+      outline: 3px solid rgba(29, 78, 216, 0.45);
+      outline-offset: 2px;
+    }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 0 20px 40px;
+  }
+
+    footer a { color: var(--brand); }
+
+  @media (max-width: 560px) {
+    .card { padding: 16px; }
+    th, td { font-size: 0.88rem; padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">DMAIC · Phase 1 of 5</div>
+  <h1>DEFINE Phase – Made Simple</h1>
+  <p>Learn Six Sigma Define step by step. Start with the basics, then click any section to expand the details, examples and memory tricks.</p>
+  <div class="toolbar">
+    <button class="btn ghost" type="button" onclick="setAll(true)">Expand all</button>
+    <button class="btn ghost" type="button" onclick="setAll(false)">Collapse all</button>
+    <a class="btn ghost" href="summary.html">📋 Summary</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>What is the Define phase?</h2>
+    <p class="lead">Define is where you answer four questions <b>before</b> touching a single machine:</p>
+    <ul>
+      <li><b>WHAT</b> is the problem?</li>
+      <li><b>WHO</b> is affected?</li>
+      <li><b>WHAT</b> do they expect?</li>
+      <li><b>WHICH</b> process will we improve?</li>
+    </ul>
+    <div class="flow" aria-label="DMAIC phases">
+      <span class="on">D – Define</span>
+      <a class="pill" href="measure.html" title="Go to the Measure phase lesson">M – Measure</a>
+      <a class="pill" href="analyze.html" title="Go to the Analyze phase lesson">A – Analyze</a>
+      <a class="pill" href="improve.html" title="Go to the Improve phase lesson">I – Improve</a>
+      <a class="pill" href="control.html" title="Go to the Control phase lesson">C – Control</a>
+    </div>
+    <div class="remember">
+      <span class="tag">Remember</span>
+      Define the problem → Measure the pain → Analyze the culprit → Improve the situation → Control the comeback.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">1</span>Understand customer &amp; business requirements</h2>
+    <p><b>Objective:</b> Understand what customers want and convert their expectations into measurable requirements.</p>
+
+    <details class="expand">
+      <summary>1.1 Voice of Customer (VOC)</summary>
+      <div class="details-body">
+        <p>Collect what customers are actually saying, expecting and complaining about.</p>
+        <ul>
+          <li><b>Example:</b> “My pizza arrives cold and late.”</li>
+          <li><b>Sources:</b> Surveys, interviews, complaints, feedback, reviews.</li>
+        </ul>
+        <div class="remember"><span class="tag">Remember</span>VOC = the customer's voice, not management's assumption.</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>1.2 Affinity Diagram</summary>
+      <div class="details-body">
+        <p>Organise a large number of ideas or complaints into logical groups. You collected 100 complaints — now group them.</p>
+        <table>
+          <thead><tr><th>Group</th><th>Complaints</th></tr></thead>
+          <tbody>
+            <tr><td>Delivery</td><td>Late delivery, wrong address</td></tr>
+            <tr><td>Quality</td><td>Cold pizza, burnt pizza</td></tr>
+            <tr><td>Order accuracy</td><td>Missing toppings, wrong size</td></tr>
+          </tbody>
+        </table>
+        <div class="remember"><span class="tag">Remember</span>Affinity = group similar things together.</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>1.3 Translating needs into requirements</summary>
+      <div class="details-body">
+        <p>Convert vague customer expectations into measurable specifications.</p>
+        <table>
+          <thead><tr><th>Customer says (VOC)</th><th>Measurable requirement</th></tr></thead>
+          <tbody>
+            <tr><td>Pizza should be hot</td><td>Temperature at delivery ≥ 60 °C</td></tr>
+            <tr><td>Delivery should be fast</td><td>Delivery within 30 minutes</td></tr>
+            <tr><td>Pizza should be correct</td><td>99.5% order accuracy</td></tr>
+          </tbody>
+        </table>
+        <div class="remember"><span class="tag">Remember</span>Customer speaks in feelings; Six Sigma converts them into numbers.</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>1.4 Kano Analysis</summary>
+      <div class="details-body">
+        <p>Classifies customer requirements by their impact on satisfaction.</p>
+        <table>
+          <thead><tr><th>Category</th><th>Meaning</th><th>Pizza example</th></tr></thead>
+          <tbody>
+            <tr><td><b>Basic</b> (Must-be)</td><td>Expected; absence causes dissatisfaction</td><td>Pizza is not burnt</td></tr>
+            <tr><td><b>Performance</b></td><td>Better performance = more satisfaction</td><td>Faster delivery</td></tr>
+            <tr><td><b>Excitement</b> (Delighter)</td><td>Unexpected feature that delights</td><td>Free dessert with pizza</td></tr>
+          </tbody>
+        </table>
+        <div class="trick">
+          <span class="tag">Memory trick</span>
+          <b>B</b>asic = Must have · <b>P</b>erformance = More is better · <b>E</b>xitement = Wow factor!
+        </div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>1.5 Critical To Quality (CTQ) drilldown tree</summary>
+      <div class="details-body">
+        <p>Break a broad customer requirement into measurable parameters.</p>
+        <table>
+          <thead><tr><th>Customer need</th><th>Driver</th><th>Measurable CTQ</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="2">Happy with pizza delivery</td><td>Hot pizza</td><td>≥ 60 °C</td></tr>
+            <tr><td>Fast delivery</td><td>≤ 30 min</td></tr>
+          </tbody>
+        </table>
+        <p>Customer need → Drivers → Measurable CTQs</p>
+        <div class="remember"><span class="tag">Remember</span>CTQ = convert customer happiness into measurable numbers.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">2</span>Complete the project charter</h2>
+    <p><b>Objective:</b> Formally define the project, assign responsibilities and align everyone.</p>
+
+    <details class="expand">
+      <summary>2.1 Project Charter</summary>
+      <div class="details-body">
+        <p>A formal document defining what the project will achieve. It usually contains:</p>
+        <ul>
+          <li><b>Business case</b> – why is this project important?</li>
+          <li><b>Problem statement</b> – what is going wrong?</li>
+          <li><b>Goal statement</b> – what improvement is expected?</li>
+          <li><b>Scope</b> – what is included and excluded?</li>
+          <li><b>Timeline</b> – when will it be completed?</li>
+          <li><b>Team</b> – who is involved?</li>
+          <li><b>Expected benefits</b> – savings or improvements</li>
+        </ul>
+        <table>
+          <thead><tr><th>Element</th><th>Pizza factory example</th></tr></thead>
+          <tbody>
+            <tr><td>Problem</td><td>25% of pizzas delivered late</td></tr>
+            <tr><td>Goal</td><td>Reduce late deliveries to below 5%</td></tr>
+            <tr><td>Scope</td><td>Delivery process, Pune branch</td></tr>
+            <tr><td>Timeline</td><td>3 months</td></tr>
+            <tr><td>Benefit</td><td>Higher customer satisfaction</td></tr>
+          </tbody>
+        </table>
+        <div class="remember"><span class="tag">Remember</span>Project Charter = the project's birth certificate.</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>2.2 ARMI</summary>
+      <div class="details-body">
+        <p>Defines the roles of people involved in project <b>decisions</b>.</p>
+        <table>
+          <thead><tr><th>Role</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>A</b> – Approver</td><td>Gives final approval</td><td>Factory Manager</td></tr>
+            <tr><td><b>R</b> – Recommender</td><td>Recommends decisions</td><td>Green Belt</td></tr>
+            <tr><td><b>M</b> – Member</td><td>Participates in the project</td><td>Production Supervisor</td></tr>
+            <tr><td><b>I</b> – Informed</td><td>Kept updated</td><td>HR Manager</td></tr>
+          </tbody>
+        </table>
+        <div class="trick"><span class="tag">Memory trick</span>Approver <b>decides</b>, Recommender <b>suggests</b>, Member <b>works</b>, Informed <b>knows</b>.</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>2.3 RACI</summary>
+      <div class="details-body">
+        <p>Defines responsibility for <b>individual activities</b>.</p>
+        <table>
+          <thead><tr><th>Role</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>R</b> – Responsible</td><td>Does the actual work</td><td>Engineer collects data</td></tr>
+            <tr><td><b>A</b> – Accountable</td><td>Owns the final result</td><td>Project Manager</td></tr>
+            <tr><td><b>C</b> – Consulted</td><td>Gives inputs</td><td>Quality Manager</td></tr>
+            <tr><td><b>I</b> – Informed</td><td>Receives updates</td><td>Factory Head</td></tr>
+          </tbody>
+        </table>
+        <div class="remember">
+          <span class="tag">Exam distinction</span>
+          <b>ARMI</b> = who participates in project decisions?<br />
+          <b>RACI</b> = who does what in each activity?
+        </div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>2.4 Stakeholder analysis</summary>
+      <div class="details-body">
+        <p>Identify people affected by the project and understand their influence and interest.</p>
+        <table>
+          <thead><tr><th>Stakeholder</th><th>Interest</th><th>Influence</th></tr></thead>
+          <tbody>
+            <tr><td>Factory Manager</td><td>High</td><td>High</td></tr>
+            <tr><td>Delivery Staff</td><td>High</td><td>Medium</td></tr>
+            <tr><td>Customers</td><td>High</td><td>Medium</td></tr>
+            <tr><td>Finance Team</td><td>Medium</td><td>High</td></tr>
+          </tbody>
+        </table>
+        <h3>Power–Interest Matrix</h3>
+        <ul>
+          <li>High power, high interest → <b>Manage closely</b></li>
+          <li>High power, low interest → <b>Keep satisfied</b></li>
+          <li>Low power, high interest → <b>Keep informed</b></li>
+          <li>Low power, low interest → <b>Monitor</b></li>
+        </ul>
+        <div class="remember"><span class="tag">Remember</span>Who can help, who can block, and who needs updates?</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>2.5 Elevator speech</summary>
+      <div class="details-body">
+        <p>Explain your entire project in 30–60 seconds — as if you met the CEO in an elevator.</p>
+        <div class="story">
+          <span class="tag">Example</span>
+          “Our Pune pizza branch has 25% late deliveries, causing customer dissatisfaction and lost revenue. Our project aims to reduce late deliveries below 5% within three months by identifying and eliminating delivery process inefficiencies.”
+        </div>
+        <div class="remember"><span class="tag">Remember</span>Elevator speech = the project story in 30 seconds.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">3</span>Complete a high-level As-Is process map</h2>
+    <p><b>Objective:</b> See the whole process on one page before diving into details.</p>
+
+    <details class="expand">
+      <summary>3.1 SIPOC</summary>
+      <div class="details-body">
+        <p>SIPOC gives a high-level overview of the process, from supplier to customer.</p>
+        <table>
+          <thead><tr><th>Letter</th><th>Meaning</th><th>Pizza factory example</th></tr></thead>
+          <tbody>
+            <tr><td><b>S</b></td><td>Suppliers</td><td>Farmers, vendors</td></tr>
+            <tr><td><b>I</b></td><td>Inputs</td><td>Flour, cheese, ingredients</td></tr>
+            <tr><td><b>P</b></td><td>Process</td><td>Prepare, bake, pack</td></tr>
+            <tr><td><b>O</b></td><td>Outputs</td><td>Ready pizza</td></tr>
+            <tr><td><b>C</b></td><td>Customers</td><td>Pizza buyers</td></tr>
+          </tbody>
+        </table>
+        <div class="remember"><span class="tag">Remember</span>SIPOC = where things come from, what goes in, what happens, what comes out, and who receives it.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Define phase – revision cheat sheet</h2>
+    <div class="cheat">
+      <div><b>1.1 VOC</b> – Listen to customers</div>
+      <div><b>1.2 Affinity</b> – Group similar complaints</div>
+      <div><b>1.3 Requirements</b> – Convert words into numbers</div>
+      <div><b>1.4 Kano</b> – Basic, Performance, Excitement</div>
+      <div><b>1.5 CTQ</b> – Needs into measurable quality</div>
+      <div><b>2.1 Charter</b> – Define the project</div>
+      <div><b>2.2 ARMI</b> – Define decision-making roles</div>
+      <div><b>2.3 RACI</b> – Define activity responsibilities</div>
+      <div><b>2.4 Stakeholder</b> – Identify influential people</div>
+      <div><b>2.5 Elevator speech</b> – Explain project briefly</div>
+      <div><b>3.1 SIPOC</b> – Map the big picture</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>The story: the CEO and the pizza factory</h2>
+    <p>The CEO hands you his pizza factory and says, “Fix it.” Here is the entire Define phase as one story:</p>
+    <div class="story">
+      <span class="tag">Story</span>
+      <ul>
+        <li><b>VOC:</b> Customers are shouting, “Your pizza is terrible!”</li>
+        <li><b>Affinity:</b> You group the shouting into delivery, quality and accuracy.</li>
+        <li><b>Requirements:</b> You convert “hot pizza” into 60 °C.</li>
+        <li><b>Kano:</b> You discover a free dessert makes customers happy.</li>
+        <li><b>CTQ:</b> You define measurable pizza-quality requirements.</li>
+        <li><b>Charter:</b> You officially announce the project.</li>
+        <li><b>ARMI:</b> You decide who approves, recommends, participates and gets informed.</li>
+        <li><b>RACI:</b> You assign who actually does the work.</li>
+        <li><b>Stakeholder analysis:</b> You identify who can support or block you.</li>
+        <li><b>Elevator speech:</b> You explain everything before the CEO exits the elevator.</li>
+        <li><b>SIPOC:</b> You map the entire pizza journey.</li>
+      </ul>
+    </div>
+
+    <div class="mantra">Customer → Requirements → Project → People → Process</div>
+
+    <div class="trick">
+      <span class="tag">Memory trick</span>
+      <b>“CRePP”</b> — <b>C</b>ustomer, <b>R</b>equirements, <b>P</b>eople, <b>P</b>rocess.<br />
+      Say it as: <i>“Customers Really Pay for Pizza.”</i>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>ARMI vs RACI – the classic confusion</h2>
+    <table>
+      <thead><tr><th>Point</th><th>ARMI</th><th>RACI</th></tr></thead>
+      <tbody>
+        <tr><td>Primary focus</td><td>Stakeholders and their support/involvement across phases</td><td>Tasks and activities</td></tr>
+        <tr><td>Role shifts</td><td>Roles often shift as the project moves phase to phase</td><td>Assignments usually stay steady per task</td></tr>
+        <tr><td>Origin</td><td>Tied closely to Lean Six Sigma and DMAIC</td><td>Widely used in general project management</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>Based on your Six Sigma Green Belt revision guide · Next: <a href="measure.html">Measure phase →</a> · Tip: use “Expand all” to read the whole Define phase in one go.</footer>
+
+<script>
+  function setAll(open) {
+    document.querySelectorAll('details.expand').forEach(function (d) {
+      d.open = open;
+    });
+  }
+</script>
+
+</body>
+</html>

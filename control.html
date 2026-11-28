@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Six Sigma – DMAIC Control Phase (Interactive Lesson)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --brand: #b45309;
+    --brand-soft: #fdf1e3;
+    --accent: #f59e0b;
+    --accent-soft: #fff7e6;
+    --good: #059669;
+    --line: #e5e7eb;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #fdf1e3 0%, #f8fafc 320px, #f8fafc 100%);
+    line-height: 1.6;
+  }
+
+  header.hero {
+    background: radial-gradient(circle at 15% 20%, #92400e 0%, var(--bg) 55%);
+    color: #fff4e6;
+    padding: 44px 20px 38px;
+    text-align: center;
+  }
+
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+    letter-spacing: 0.5px;
+  }
+
+  header.hero p {
+    margin: 0 auto;
+    max-width: 760px;
+    color: #f0d3ae;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffe9c7;
+    font-size: 0.8rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  main {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 28px 18px 70px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin: 18px 0;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .lead { font-size: 1.05rem; }
+
+  h2 { font-size: 1.35rem; margin: 0 0 6px; }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 18px 0 6px;
+    color: var(--brand);
+  }
+
+  .step-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    border-radius: 10px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 0.95rem;
+    vertical-align: middle;
+  }
+
+  p { margin: 8px 0; }
+
+  ul { margin: 8px 0 8px 20px; padding: 0; }
+  li { margin: 4px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--brand-soft);
+    color: #92400e;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+  }
+
+  tbody tr:nth-child(even) { background: #fffdf9; }
+
+  .remember, .trick, .story {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+  }
+
+  .story {
+    border-left-color: var(--good);
+    background: #ecfdf5;
+  }
+
+  .tag {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #b45309;
+    margin-bottom: 3px;
+  }
+
+  .story .tag { color: var(--good); }
+
+  details.expand {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  details.expand > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 13px 16px;
+    font-weight: 600;
+    background: #fdf6ec;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    user-select: none;
+  }
+
+  details.expand > summary::-webkit-details-marker { display: none; }
+
+  details.expand > summary::after {
+    content: "＋";
+    font-size: 1.1rem;
+    color: var(--brand);
+    transition: transform 0.2s ease;
+  }
+
+  details.expand[open] > summary::after { content: "－"; }
+
+  details.expand > summary:hover { background: var(--brand-soft); }
+
+  .details-body {
+    padding: 4px 18px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0 4px;
+  }
+
+  button.btn, a.btn {
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  button.btn.ghost, a.btn.ghost {
+    background: #fff;
+    color: var(--brand);
+  }
+
+  button.btn:hover, a.btn:hover { filter: brightness(1.06); }
+
+  .cheat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .cheat div {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #fffdfa;
+    font-size: 0.93rem;
+  }
+
+  .cheat b { color: var(--brand); }
+
+  .mantra {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #92400e;
+    background: var(--brand-soft);
+    border: 1px dashed #e0b183;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .flow span {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .flow span.on {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+    a.pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #b45309;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    a.pill:hover {
+      background: #ffedd5;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    a.pill:focus-visible {
+      outline: 3px solid rgba(180, 83, 9, 0.45);
+      outline-offset: 2px;
+    }
+
+  .qgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .qgrid div {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brand);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fffdfa;
+    font-size: 0.93rem;
+  }
+
+  .qgrid b { display: block; color: var(--brand); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 0 20px 40px;
+  }
+
+  footer a { color: var(--brand); }
+
+  @media (max-width: 560px) {
+    .card { padding: 16px; }
+    th, td { font-size: 0.88rem; padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">DMAIC · Phase 5 of 5</div>
+  <h1>CONTROL Phase – Made Simple</h1>
+  <p>Learn Six Sigma Control step by step. Start with the basics, then click any section to expand the details, examples and memory tricks.</p>
+  <div class="toolbar">
+    <button class="btn ghost" type="button" onclick="setAll(true)">Expand all</button>
+    <button class="btn ghost" type="button" onclick="setAll(false)">Collapse all</button>
+    <a class="btn ghost" href="summary.html">📋 Summary</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>What is the Control phase?</h2>
+    <p class="lead">Control is where you make the improvement <b>permanent</b>. You answer:</p>
+    <ul>
+      <li><b>HOLD</b> the gain — how do we keep the process stable?</li>
+      <li><b>SPREAD</b> it — how do we replicate the success elsewhere?</li>
+      <li><b>CELEBRATE</b> — how do we recognise the team and the savings?</li>
+    </ul>
+    <div class="flow" aria-label="DMAIC phases">
+      <a class="pill" href="define.html" title="Go to the Define phase lesson">D – Define</a>
+      <a class="pill" href="measure.html" title="Go to the Measure phase lesson">M – Measure</a>
+      <a class="pill" href="analyze.html" title="Go to the Analyze phase lesson">A – Analyze</a>
+      <a class="pill" href="improve.html" title="Go to the Improve phase lesson">I – Improve</a>
+      <span class="on">C – Control</span>
+    </div>
+          <div style="text-align:center; margin-top:10px;">
+            <a class="pill" href="summary.html" title="See the complete end-to-end project">📋 Full project summary →</a>
+          </div>
+    <div class="story">
+      <span class="tag">Story</span>
+      Your factory now produces excellent products. But what if the old habits return after two months? Your final job is to make the improvement <b>permanent</b>.
+    </div>
+    <div class="remember">
+      <span class="tag">Remember</span>
+      Define the problem → Measure the pain → Analyze the culprit → Improve the situation → Control the comeback.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">13</span>Institutionalise the solution</h2>
+    <p><b>Objective:</b> Make the new way the <b>normal</b> way, and monitor it so it never drifts back.</p>
+
+    <details class="expand">
+      <summary>A. Process control and standards</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Concept</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>VMBs</b></td><td>Visual Management Boards</td><td>Display daily production and defect metrics</td></tr>
+            <tr><td><b>Team Huddles</b></td><td>Short team meetings</td><td>Discuss yesterday's issues and today's targets</td></tr>
+            <tr><td><b>Control Plan</b></td><td>Documents how process parameters will be monitored</td><td>Check temperature every hour</td></tr>
+            <tr><td><b>SOPs</b></td><td>Standard Operating Procedures</td><td>Written instructions for machine operation</td></tr>
+            <tr><td><b>Go Gemba</b></td><td>Go to the actual workplace</td><td>Visit the production floor and observe the process</td></tr>
+          </tbody>
+        </table>
+        <div class="trick">
+          <span class="tag">Memory trick</span>
+          <b>Gemba</b> means “the real place.” Don't manage from a desk — go <i>see</i> the floor.
+        </div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>B. Control charts – the stability watchdogs</summary>
+      <div class="details-body">
+        <p>Control charts monitor whether a process remains <b>statistically stable</b> over time.</p>
+        <table>
+          <thead><tr><th>Chart</th><th>Used for</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>IMR Chart</b></td><td>Individual continuous observations</td><td>One measurement per shift</td></tr>
+            <tr><td><b>X-R Chart</b></td><td>Subgroup averages and ranges</td><td>5 products measured every hour</td></tr>
+            <tr><td><b>X-S Chart</b></td><td>Subgroup averages and standard deviations</td><td>Larger subgroups of product measurements</td></tr>
+            <tr><td><b>np Chart</b></td><td>Number of defective units; constant sample size</td><td>Defective products out of 100</td></tr>
+            <tr><td><b>p Chart</b></td><td>Proportion defective; variable sample size allowed</td><td>Defect percentage in daily batches</td></tr>
+            <tr><td><b>c Chart</b></td><td>Number of defects; constant opportunity/inspection unit</td><td>Scratches per fixed-size sheet</td></tr>
+            <tr><td><b>u Chart</b></td><td>Defects per unit; varying sample size/opportunity</td><td>Scratches per sheet when sheet sizes vary</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>C. Control chart memory trick</summary>
+      <div class="details-body">
+        <div class="qgrid">
+          <div><b>IMR</b>Individual Measurements</div>
+          <div><b>X-R</b>Average + Range</div>
+          <div><b>X-S</b>Average + Standard Deviation</div>
+          <div><b>np</b>Number of defective Products (constant sample size)</div>
+          <div><b>p</b>Proportion defective</div>
+          <div><b>c</b>Count of defects</div>
+          <div><b>u</b>Defects per Unit</div>
+        </div>
+        <div class="remember">
+          <span class="tag">Super important</span>
+          A <b>defective product</b> and a <b>defect</b> are not the same thing. One product can have multiple defects.
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">14</span> Replicate and share best practices</h2>
+    <p><b>Objective:</b> Take what worked in one place and spread it everywhere it can help.</p>
+
+    <details class="expand">
+      <summary>14.1 Best practice transfer</summary>
+      <div class="details-body">
+        <p>If <b>Machine A</b> has improved its process, replicate the successful method across <b>Machines B, C and D</b>.</p>
+        <div class="story">
+          <span class="tag">Example</span>
+          One factory reduces changeover time by <b>30%</b>. Share the method with the other factories.
+        </div>
+        <div class="remember"><span class="tag">Remember</span>A win in one area is only half a win until you replicate it.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">15</span> Celebrate and recognise success</h2>
+    <p><b>Objective:</b> Review the results honestly, then reward the people who made it happen.</p>
+
+    <details class="expand">
+      <summary>15.1 Review and celebrate</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Concept</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>Post-Implementation Review</b></td><td>Review results, savings, sustainability and lessons learned</td></tr>
+            <tr><td><b>Celebrate</b></td><td>Recognise the team and reward achievements</td></tr>
+          </tbody>
+        </table>
+        <div class="story">
+          <span class="tag">Example</span>
+          Defects reduced by <b>50%</b>, savings achieved, customer complaints down. Celebrate the team!
+        </div>
+        <div class="remember"><span class="tag">Remember</span>Celebrating is not a party — it is how you make the team want to improve again.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Control phase – revision cheat sheet</h2>
+    <div class="cheat">
+      <div><b>13A</b> – VMBs, Huddles, Control Plan</div>
+      <div><b>13A</b> – SOPs, Go Gemba</div>
+      <div><b>13B</b> – 7 control charts</div>
+      <div><b>13B</b> – IMR, X-R, X-S</div>
+      <div><b>13B</b> – np, p, c, u</div>
+      <div><b>13C</b> – Defect ≠ defective product</div>
+      <div><b>14</b> – Replicate best practices</div>
+      <div><b>15</b> – Post-Implementation Review</div>
+      <div><b>15</b> – Celebrate the team</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>The story: saving the factory from itself</h2>
+    <p>The process is fixed and delivering. But habits die hard — so you lock the gains in.</p>
+    <div class="story">
+      <span class="tag">Story</span>
+      <ul>
+        <li><b>Step 13:</b> You put up a Visual Management Board, start daily team huddles, write a Control Plan (check temperature hourly) and SOPs, and go Gemba to see the floor yourself.</li>
+        <li><b>Control charts:</b> You pick an X-R chart for hourly subgroups of 5, and a p chart for daily defect proportions.</li>
+        <li><b>Step 14:</b> Machine A's method cuts changeover by 30%, so you replicate it across B, C and D.</li>
+        <li><b>Step 15:</b> You run a post-implementation review — defects down 50%, savings booked — and celebrate the team.</li>
+        <li>Two months later, the gains are still there. <b>That</b> is Control.</li>
+      </ul>
+    </div>
+
+    <div class="mantra">Hold the gain → Spread the win → Celebrate the team</div>
+
+    <div class="trick">
+      <span class="tag">Memory trick</span>
+      <b>“HSC”</b> — <b>H</b>old, <b>S</b>pread, <b>C</b>elebrate.<br />
+      Say it as: <i>“Hold Success Carefully.”</i>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Which control chart? A quick decision table</h2>
+    <table>
+      <thead><tr><th>Data type</th><th>Chart</th></tr></thead>
+      <tbody>
+        <tr><td>One continuous value at a time</td><td>IMR</td></tr>
+        <tr><td>Subgroup average + range</td><td>X-R</td></tr>
+        <tr><td>Subgroup average + standard deviation</td><td>X-S</td></tr>
+        <tr><td>Number defective, constant sample size</td><td>np</td></tr>
+        <tr><td>Proportion defective, variable sample size</td><td>p</td></tr>
+        <tr><td>Count of defects, constant opportunity</td><td>c</td></tr>
+        <tr><td>Defects per unit, varying opportunity</td><td>u</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>You finished DMAIC!</h2>
+    <div class="toolbar">
+      <a class="btn" href="improve.html">← Back to Improve phase</a>
+      <a class="btn ghost" href="define.html">Start again at Define</a>
+    </div>
+    <p style="text-align:center; color:var(--muted); margin-bottom:0;">All five phases: <b>Define → Measure → Analyze → Improve → Control.</b></p>
+  </section>
+
+</main>
+
+<footer>Based on your Six Sigma Green Belt revision guide · <a href="improve.html">Improve phase</a> · <a href="summary.html">Full project summary →</a> · Tip: use “Expand all” to read the whole Control phase in one go.</footer>
+
+<script>
+  function setAll(open) {
+    document.querySelectorAll('details.expand').forEach(function (d) {
+      d.open = open;
+    });
+  }
+</script>
+
+</body>
+</html>

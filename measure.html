@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Six Sigma – DMAIC Measure Phase (Interactive Lesson)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --brand: #0f766e;
+    --brand-soft: #e6f7f5;
+    --accent: #f59e0b;
+    --accent-soft: #fff7e6;
+    --good: #059669;
+    --line: #e5e7eb;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #e6f7f5 0%, #f8fafc 320px, #f8fafc 100%);
+    line-height: 1.6;
+  }
+
+  header.hero {
+    background: radial-gradient(circle at 15% 20%, #115e59 0%, var(--bg) 55%);
+    color: #e5fffb;
+    padding: 44px 20px 38px;
+    text-align: center;
+  }
+
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+    letter-spacing: 0.5px;
+  }
+
+  header.hero p {
+    margin: 0 auto;
+    max-width: 760px;
+    color: #b6e3dd;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fcd34d;
+    font-size: 0.8rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  main {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 28px 18px 70px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin: 18px 0;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .lead { font-size: 1.05rem; }
+
+  h2 { font-size: 1.35rem; margin: 0 0 6px; }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 18px 0 6px;
+    color: var(--brand);
+  }
+
+  .step-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    border-radius: 10px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 0.95rem;
+    vertical-align: middle;
+  }
+
+  p { margin: 8px 0; }
+
+  ul { margin: 8px 0 8px 20px; padding: 0; }
+  li { margin: 4px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--brand-soft);
+    color: #115e59;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+  }
+
+  tbody tr:nth-child(even) { background: #f9fdfc; }
+
+  .remember, .trick, .story {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+  }
+
+  .story {
+    border-left-color: var(--good);
+    background: #ecfdf5;
+  }
+
+  .tag {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #b45309;
+    margin-bottom: 3px;
+  }
+
+  .story .tag { color: var(--good); }
+
+  details.expand {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  details.expand > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 13px 16px;
+    font-weight: 600;
+    background: #f1faf9;
+    color: #115e59;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    user-select: none;
+  }
+
+  details.expand > summary::-webkit-details-marker { display: none; }
+
+  details.expand > summary::after {
+    content: "＋";
+    font-size: 1.1rem;
+    color: var(--brand);
+    transition: transform 0.2s ease;
+  }
+
+  details.expand[open] > summary::after { content: "－"; }
+
+  details.expand > summary:hover { background: var(--brand-soft); }
+
+  .details-body {
+    padding: 4px 18px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0 4px;
+  }
+
+  button.btn, a.btn {
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  button.btn.ghost, a.btn.ghost {
+    background: #fff;
+    color: var(--brand);
+  }
+
+  button.btn:hover, a.btn:hover { filter: brightness(1.06); }
+
+  .cheat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .cheat div {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #fbfefd;
+    font-size: 0.93rem;
+  }
+
+  .cheat b { color: var(--brand); }
+
+  .mantra {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #115e59;
+    background: var(--brand-soft);
+    border: 1px dashed #7fc9c1;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .flow span {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .flow span.on {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+    a.pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #b45309;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    a.pill:hover {
+      background: #ffedd5;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    a.pill:focus-visible {
+      outline: 3px solid rgba(15, 118, 110, 0.45);
+      outline-offset: 2px;
+    }
+
+  .formula {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    text-align: center;
+    font-size: 1.02rem;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 0 20px 40px;
+  }
+
+  footer a { color: var(--brand); }
+
+  @media (max-width: 560px) {
+    .card { padding: 16px; }
+    th, td { font-size: 0.88rem; padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">DMAIC · Phase 2 of 5</div>
+  <h1>MEASURE Phase – Made Simple</h1>
+  <p>Learn Six Sigma Measure step by step. Start with the basics, then click any section to expand the details, examples and memory tricks.</p>
+  <div class="toolbar">
+    <button class="btn ghost" type="button" onclick="setAll(true)">Expand all</button>
+    <button class="btn ghost" type="button" onclick="setAll(false)">Collapse all</button>
+    <a class="btn ghost" href="summary.html">📋 Summary</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>What is the Measure phase?</h2>
+    <p class="lead">Measure is where you stop guessing and start proving. You answer:</p>
+    <ul>
+      <li><b>WHAT</b> exactly should we measure?</li>
+      <li><b>HOW</b> will we collect trustworthy data?</li>
+      <li><b>HOW BAD</b> is the problem today (baseline)?</li>
+    </ul>
+    <div class="flow" aria-label="DMAIC phases">
+      <a class="pill" href="define.html" title="Go to the Define phase lesson">D – Define</a>
+      <span class="on">M – Measure</span>
+      <a class="pill" href="analyze.html" title="Go to the Analyze phase lesson">A – Analyze</a>
+      <a class="pill" href="improve.html" title="Go to the Improve phase lesson">I – Improve</a>
+      <a class="pill" href="control.html" title="Go to the Control phase lesson">C – Control</a>
+    </div>
+    <div class="story">
+      <span class="tag">Story</span>
+      You discover your factory delivers <b>100 defective products every day</b>. Before blaming anyone, you need evidence.
+    </div>
+    <div class="remember">
+      <span class="tag">Remember</span>
+      Define the problem → Measure the pain → Analyze the culprit → Improve the situation → Control the comeback.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">4</span>Identify what to measure</h2>
+    <p><b>Objective:</b> Decide which metrics actually tell you how the process is doing.</p>
+
+    <details class="expand">
+      <summary>4.1 The five core concepts</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Concept</th><th>Simple meaning and example</th></tr></thead>
+          <tbody>
+            <tr><td><b>Process Map</b></td><td>Shows every process step. Example: Order → Production → Inspection → Dispatch</td></tr>
+            <tr><td><b>COPQ</b></td><td>Cost of Poor Quality. Example: ₹50,000 spent on rework and scrap</td></tr>
+            <tr><td><b>8 Wastes</b></td><td>Activities that don't add customer value</td></tr>
+            <tr><td><b>VSM</b></td><td>Value Stream Map: visualises material and information flow, including delays</td></tr>
+            <tr><td><b>Takt Time</b></td><td>Production pace required to meet customer demand</td></tr>
+          </tbody>
+        </table>
+        <div class="remember"><span class="tag">Remember</span>If it costs money, wastes time or delays the customer, it belongs in Measure.</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>4.2 The 8 wastes – DOWNTIME</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Waste</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>D</b> – Defects</td><td>Defective products</td></tr>
+            <tr><td><b>O</b> – Overproduction</td><td>Making more than needed</td></tr>
+            <tr><td><b>W</b> – Waiting</td><td>Machine waiting for material</td></tr>
+            <tr><td><b>N</b> – Non-utilised talent</td><td>Not using employee skills</td></tr>
+            <tr><td><b>T</b> – Transportation</td><td>Unnecessary material movement</td></tr>
+            <tr><td><b>I</b> – Inventory</td><td>Excess stock</td></tr>
+            <tr><td><b>M</b> – Motion</td><td>Worker walking unnecessarily</td></tr>
+            <tr><td><b>E</b> – Extra Processing</td><td>Unnecessary inspection or polishing</td></tr>
+          </tbody>
+        </table>
+        <div class="trick">
+          <span class="tag">Memory trick</span>
+          The letters spell <b>DOWNTIME</b> — because all eight wastes steal your <b>time</b>.
+        </div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>4.3 Takt time</summary>
+      <div class="details-body">
+        <p>Takt time is the heartbeat of your process: how fast you must produce to satisfy demand.</p>
+        <div class="formula">
+          Takt Time =
+          <table style="display:inline-block; vertical-align:middle; margin:0 6px; width:auto;">
+            <tbody>
+              <tr><td style="border:none; border-bottom:1px solid var(--ink); text-align:center; padding:2px 10px;">Available production time</td></tr>
+              <tr><td style="border:none; text-align:center; padding:2px 10px;">Customer demand</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>Example:</b> 480 minutes available ÷ 240 units demand = <b>2 minutes per unit</b>.</p>
+        <div class="remember"><span class="tag">Remember</span>Takt = the drumbeat. Slow drumbeat = too much inventory piling up.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">5</span>Plan and collect data</h2>
+    <p><b>Objective:</b> Make sure the data you collect is the right data, measured the right way.</p>
+
+    <details class="expand">
+      <summary>5.1 The five data concepts</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Concept</th><th>Simple explanation</th></tr></thead>
+          <tbody>
+            <tr><td><b>XY Matrix</b></td><td>Prioritises input variables (X) based on their impact on output (Y)</td></tr>
+            <tr><td><b>Data Collection Plan</b></td><td>What data, from where, who collects it and when</td></tr>
+            <tr><td><b>Operational Definition</b></td><td>Exact definition of what is being measured</td></tr>
+            <tr><td><b>Sampling</b></td><td>Measure a representative subset instead of everything</td></tr>
+            <tr><td><b>MSA</b></td><td>Measurement System Analysis: checks whether measurement equipment and methods are reliable</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>5.2 Examples that make it click</summary>
+      <div class="details-body">
+        <ul>
+          <li><b>XY Matrix:</b> Does machine temperature, operator skill or material quality affect defects?</li>
+          <li><b>Operational Definition:</b> Define a defect as a scratch longer than 2 mm.</li>
+          <li><b>Sampling:</b> Inspect 50 products from a batch of 1,000.</li>
+          <li><b>MSA:</b> Two inspectors measure the same product. Do they get similar results?</li>
+        </ul>
+        <div class="remember"><span class="tag">Important</span>Garbage in = garbage out. Bad measurement gives bad decisions.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">6</span>Determine baseline performance</h2>
+    <p><b>Objective:</b> Record how the process performs <b>today</b>, so improvement can be proven later.</p>
+
+    <details class="expand">
+      <summary>6.1 The five baseline tools</summary>
+      <div class="details-body">
+        <table>
+          <thead><tr><th>Concept</th><th>Simple explanation</th></tr></thead>
+          <tbody>
+            <tr><td><b>Run Chart</b></td><td>Data plotted over time</td></tr>
+            <tr><td><b>Normality Test</b></td><td>Checks whether data follows a normal distribution</td></tr>
+            <tr><td><b>Yield</b></td><td>Percentage of acceptable output</td></tr>
+            <tr><td><b>Process Capability – Discrete</b></td><td>Checks capability for count/category data</td></tr>
+            <tr><td><b>Process Capability – Continuous</b></td><td>Checks capability for measurable data</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>6.2 Examples that make it click</summary>
+      <div class="details-body">
+        <ul>
+          <li><b>Run Chart:</b> Daily defect count over 30 days.</li>
+          <li><b>Normality Test:</b> Are product weights normally distributed?</li>
+          <li><b>Yield:</b> 950 good products out of 1,000 = <b>95%</b>.</li>
+          <li><b>Discrete capability:</b> Number of defective products.</li>
+          <li><b>Continuous capability:</b> Product diameter, weight or temperature.</li>
+        </ul>
+        <div class="trick">
+          <span class="tag">Memory trick</span>
+          Step 4 = <b>What</b> to measure · Step 5 = <b>How</b> to measure · Step 6 = <b>How are we performing?</b>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Measure phase – revision cheat sheet</h2>
+    <div class="cheat">
+      <div><b>4</b> – Identify what to measure</div>
+      <div><b>4</b> – Process Map, COPQ, 8 Wastes, VSM, Takt</div>
+      <div><b>4</b> – DOWNTIME = the 8 wastes</div>
+      <div><b>5</b> – Plan and collect data</div>
+      <div><b>5</b> – XY Matrix, Data Plan, Op. Definition</div>
+      <div><b>5</b> – Sampling, MSA</div>
+      <div><b>6</b> – Determine baseline</div>
+      <div><b>6</b> – Run Chart, Normality, Yield</div>
+      <div><b>6</b> – Capability: Discrete vs Continuous</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>The story: the 100 defective products</h2>
+    <p>Your factory ships 100 defective products a day. Nobody knows why — so you become a detective who trusts only data.</p>
+    <div class="story">
+      <span class="tag">Story</span>
+      <ul>
+        <li><b>Step 4:</b> You map the process and count the money lost — ₹50,000 a month on rework. You spot <b>waiting</b> and <b>defects</b> in the DOWNTIME list.</li>
+        <li><b>Takt time:</b> Customers want 240 units a day and you have 480 minutes, so every unit must be finished every 2 minutes.</li>
+        <li><b>Step 5:</b> You write an operational definition — “a defect is a scratch longer than 2 mm” — then sample 50 of every 1,000 units.</li>
+        <li><b>MSA:</b> Two inspectors measure the same part and disagree, so you fix the gauge before trusting any number.</li>
+        <li><b>Step 6:</b> You plot 30 days of defects on a run chart: the baseline is <b>100 defects/day, 90% yield</b>.</li>
+        <li>Now, when someone says “we improved”, you have a number to argue with.</li>
+      </ul>
+    </div>
+
+    <div class="mantra">What to measure → How to measure → How are we performing?</div>
+
+    <div class="trick">
+      <span class="tag">Memory trick</span>
+      <b>“WHH”</b> — <b>W</b>hat, <b>H</b>ow, <b>H</b>ow bad.<br />
+      Say it as: <i>“We Have to Have data.”</i>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Discrete vs Continuous capability</h2>
+    <table>
+      <thead><tr><th>Point</th><th>Discrete data</th><th>Continuous data</th></tr></thead>
+      <tbody>
+        <tr><td>What you count</td><td>Defects, categories, pass/fail</td><td>Diameter, weight, temperature, time</td></tr>
+        <tr><td>Example metric</td><td>Number of defective products</td><td>Product diameter in mm</td></tr>
+        <tr><td>Capability approach</td><td>Process capability for discrete data</td><td>Process capability for continuous data</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Continue the journey</h2>
+    <div class="toolbar">
+          <a class="btn" href="define.html">← Back to Define phase</a>
+    </div>
+    <p style="text-align:center; color:var(--muted); margin-bottom:0;">Next up: <b>Analyze</b> (Steps 7–9) — find and validate the root cause.</p>
+  </section>
+
+</main>
+
+<footer>Based on your Six Sigma Green Belt revision guide · <a href="define.html">Define phase</a> · Next: <a href="analyze.html">Analyze phase →</a> · Tip: use “Expand all” to read the whole Measure phase in one go.</footer>
+
+<script>
+  function setAll(open) {
+    document.querySelectorAll('details.expand').forEach(function (d) {
+      d.open = open;
+    });
+  }
+</script>
+
+</body>
+</html>
