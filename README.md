@@ -1,4 +1,7 @@
+
 # Six Sigma Green Belt – Complete Revision Guide
+
+[Site is here](define.html)
 
 Think of Six Sigma as a detective story in a factory.
 
